@@ -95,6 +95,7 @@ export default function ParticleIntro({ onComplete }) {
     const init = () => {
       particlesArray = []
       const image = new Image()
+      image.crossOrigin = 'Anonymous'
       // Using the logo from public folder
       image.src = '/logo-mango.png'
       
