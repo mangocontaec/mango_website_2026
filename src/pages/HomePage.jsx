@@ -6,6 +6,7 @@ import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
 import AnimatedCounter from '../components/AnimatedCounter'
 import ProjectModal from '../components/ProjectModal'
+import Hero from '../components/Hero'
 import './HomePage.css'
 
 const SHOWREEL_URL = 'https://www.youtube.com/watch?v=bLgjHzZNEuM'
@@ -95,37 +96,7 @@ export default function HomePage() {
   return (
     <PageTransition>
       {/* ── HERO ── */}
-      <section className="hero">
-        <div className="hero__video-wrap">
-          <iframe
-            src={YOUTUBE_EMBED}
-            className="hero__video-iframe"
-            allow="autoplay; encrypted-media"
-            allowFullScreen={false}
-            title="Mango Films Showreel Background"
-            frameBorder="0"
-          />
-          <div className="hero__video-overlay" />
-        </div>
-
-        {/* Button pinned to bottom */}
-        <motion.div
-          className="hero__btn-bottom"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-        >
-          <ParticleBtn href={SHOWREEL_URL} className="showreel-btn">
-            <Play size={18} className="showreel-btn__icon" />
-            <span className="showreel-btn__text">Watch Showreel</span>
-          </ParticleBtn>
-        </motion.div>
-
-        <div className="hero__scroll-indicator">
-          <span className="text-label-sm">Scroll</span>
-          <div className="hero__scroll-line" />
-        </div>
-      </section>
+      <Hero />
 
       {/* ── NOSOTROS ── */}
       <section className="manifesto container-main">

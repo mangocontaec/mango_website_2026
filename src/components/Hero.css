@@ -1,0 +1,205 @@
+/* =========================================
+   HERO PAGE STYLES
+   ========================================= */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Cinematic dark background */
+  background: #050505; 
+}
+
+/* YouTube Video Background */
+.hero__video-wrap {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 100%;
+  height: 140%; /* Extra height for parallax */
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
+  will-change: transform;
+}
+
+.hero__video-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.15);
+  width: 177.78vh;
+  height: 100vh;
+  min-width: 100vw;
+  min-height: 56.25vw;
+  border: none;
+  pointer-events: none;
+  opacity: 0;
+  /* Wait a bit for the intro to finish, then fade in slowly */
+  animation: fade-in-video 2s ease-in 2.5s forwards;
+}
+
+@keyframes fade-in-video {
+  to {
+    opacity: 0.85; /* Slightly dimmed for legibility of bottom elements */
+  }
+}
+
+.hero__video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5,5,5,0.2) 0%,
+    rgba(5,5,5,0.0) 40%,
+    rgba(5,5,5,0.9) 100% /* Darker at the bottom for the button to pop */
+  );
+  z-index: 1;
+}
+
+.hero__video-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(5,5,5,0.4) 100%);
+  z-index: 1;
+}
+
+/* ── Content Container (Bottom) ── */
+.hero__bottom-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  padding-bottom: 40px;
+}
+
+/* Button */
+.hero__btn-wrapper {
+  margin-top: 0;
+}
+
+
+.hero__scroll-indicator {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.hero__scroll-line {
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(to bottom, var(--primary), transparent);
+  background-size: 100% 200%;
+}
+
+/* ============================================
+   PARTICLE BUTTON (reusable)
+   ============================================ */
+.particle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: visible;
+}
+
+/* Light Sweep */
+.particle-btn__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.particle-btn__sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255,255,255,0.35) 50%,
+    transparent 80%
+  );
+  animation: sweep-light 2.8s ease-in-out infinite;
+}
+@keyframes sweep-light {
+  0%   { left: -100%; opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { left: 140%; opacity: 1; }
+  61%  { opacity: 0; }
+  100% { left: 140%; opacity: 0; }
+}
+
+/* Red Particles */
+.showreel-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5546 0%, #ff1100 60%, transparent 100%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(255,85,70,0.8);
+  animation: particle-burst 0.9s ease-out forwards;
+  z-index: 10;
+}
+@keyframes particle-burst {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translate(
+        calc(cos(var(--angle)) * var(--dist)),
+        calc(sin(var(--angle)) * var(--dist))
+      )
+      scale(0);
+    opacity: 0;
+  }
+}
+
+/* ── Showreel Button variant ── */
+.showreel-btn {
+  padding: 20px 48px;
+  background: var(--primary-container);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.12),
+    0 0 30px rgba(255,85,70,0.35),
+    0 8px 32px rgba(0,0,0,0.5);
+  transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, box-shadow;
+}
+.showreel-btn:hover {
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.2),
+    0 0 50px rgba(255,85,70,0.6),
+    0 12px 48px rgba(0,0,0,0.6);
+  transform: scale(1.06);
+}
+.showreel-btn:active {
+  transform: scale(0.98);
+}
+.showreel-btn__icon { position: relative; z-index: 1; flex-shrink: 0; }
+.showreel-btn__text { position: relative; z-index: 1; }
