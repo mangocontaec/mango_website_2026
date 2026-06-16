@@ -1,23 +1,52 @@
-import { Link } from 'react-router-dom'
 import './Footer.css'
 
-const LOGO_URL = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDd2JbHjLfvWirwvu15r0sS6cmHBZIr7wgoLcciM1hDgtq0ZBVil_QDqoHVOMS2LPv4JR-lVHZqgFJrYYkCOdWZtWEdgfgFnuj-7HzZkxHHWK-A3G1eBHKIg9ZtJAN3U-wm62LkJQdd1rc-x62H-IGimiUEsCcTqsznNrJ0h5524aQ3wmdhnLmBWmRyETxAx-gqaxkG1R5euMXa6LhDNCK-5VqUsV1AnM4_LdVeXA_GjXtZJzdZkJs2EYHHbnDx0HqUBSqRgJSjl88'
-
 const socialLinks = [
-  { label: 'Instagram', href: '#' },
-  { label: 'Vimeo', href: '#' },
-  { label: 'LinkedIn', href: '#' },
-  { label: 'Behance', href: '#' },
-  { label: 'WhatsApp', href: '#' },
+  { 
+    label: 'Instagram', 
+    href: 'https://www.instagram.com/mangofilms_ec/',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+      </svg>
+    )
+  },
+  { 
+    label: 'Behance', 
+    href: 'https://www.behance.net/mangofilms593',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M22 7.585h-6.275V9.1h6.275V7.585zM8.337 13.344H4.07v3.08h4.267c.783 0 1.385-.164 1.808-.49.423-.327.635-.783.635-1.371 0-.588-.212-1.042-.635-1.364-.423-.322-1.025-.484-1.808-.484zm-.702-4.707H4.07v3.003h3.565c.677 0 1.194-.13 1.55-.392.355-.262.533-.614.533-1.056 0-.443-.178-.797-.533-1.062-.356-.265-.873-.397-1.55-.397zm14.577 3.518c.022.61.162 1.096.42 1.458.26.362.653.543 1.176.543.348 0 .647-.058.897-.174.25-.116.48-.301.69-.556l1.242.923c-.391.5-.883.879-1.476 1.137-.592.259-1.285.388-2.079.388-1.783 0-3.111-.535-3.987-1.603-.876-1.07-1.314-2.585-1.314-4.542 0-.826.092-1.572.276-2.239a4.846 4.846 0 0 1 .804-1.716 4.3 4.3 0 0 1 1.332-1.137c.549-.288 1.196-.432 1.94-.432.783 0 1.446.095 1.992.285.546.19 1.002.477 1.368.861.366.384.636.873.81 1.468.174.595.261 1.289.261 2.08H16.13c-.001.012-.001.025-.001.037zm-.001-.937h3.456a1.99 1.99 0 0 0-.543-1.071c-.283-.293-.66-.437-1.137-.437-.445 0-.817.141-1.113.423a2.383 2.383 0 0 0-.663 1.085zM3.502 18.23H8.57c1.077 0 1.91-.242 2.502-.727.592-.485.888-1.164.888-2.037 0-.874-.326-1.545-.977-2.014.888-.459 1.332-1.213 1.332-2.261 0-.961-.274-1.704-.824-2.234-.55-.53-1.378-.795-2.482-.795H1.63v11.8h1.872v-3.768z" />
+      </svg>
+    )
+  },
+  { 
+    label: 'YouTube', 
+    href: 'https://www.youtube.com/@mangofilmsec593',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+      </svg>
+    )
+  }
 ]
 
 export default function Footer() {
   return (
     <footer className="footer">
+      {/* Recolor SVG filter to turn white logo to #ff5546 (Mango red) */}
+      <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }}>
+        <filter id="recolor-red">
+          <feColorMatrix type="matrix" values="
+            0 0 0 0 1.0000
+            0 0 0 0 0.2078
+            0 0 0 0 0.1725
+            0 0 0 1 0
+          " />
+        </filter>
+      </svg>
       <div className="footer__inner">
         <div className="footer__brand">
-          <img src={LOGO_URL} alt="Mango Films" className="footer__logo" />
-          <p className="footer__copy">© 2024 Mango Films. Cinematic Excellence.</p>
+          <img src="/logo-mango.png" alt="Mango Films" className="footer__logo" />
         </div>
 
         <div className="footer__socials">
@@ -25,18 +54,19 @@ export default function Footer() {
             <a
               key={link.label}
               href={link.href}
-              className="footer__social-link text-label-sm"
+              className="footer__social-link"
               target="_blank"
               rel="noopener noreferrer"
+              title={link.label}
             >
-              {link.label}
+              {link.icon}
             </a>
           ))}
         </div>
 
         <div className="footer__location">
           <p className="text-label-xs" style={{ color: 'rgba(200,198,197,0.4)', marginBottom: 8 }}>Main Office</p>
-          <p style={{ color: '#fff' }}>Montreal, Canada</p>
+          <p style={{ color: '#fff' }}>Ambato, Ecuador</p>
         </div>
       </div>
     </footer>

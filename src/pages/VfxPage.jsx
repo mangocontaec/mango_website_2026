@@ -44,24 +44,26 @@ export default function VfxPage() {
         </section>
 
         {/* Gallery Header */}
-        <section className="vfx-gallery container-main">
-          <div className="vfx-gallery__header">
-            <ScrollReveal>
-              <h2 className="text-headline-lg">Project Gallery</h2>
-            </ScrollReveal>
-            <div className="vfx-gallery__filters">
-              <button
-                className={`vfx-filter text-label-sm ${filter === 'all' ? '' : ''}`}
-                onClick={() => setFilter('all')}
-              >
-                All Projects
-              </button>
-              <button
-                className={`vfx-filter vfx-filter--active text-label-sm`}
-                onClick={() => setFilter('cinematic')}
-              >
-                Cinematic
-              </button>
+        <section className="vfx-gallery">
+          <div className="container-main" style={{ marginBottom: 48 }}>
+            <div className="vfx-gallery__header">
+              <ScrollReveal>
+                <h2 className="text-headline-lg">Project Gallery</h2>
+              </ScrollReveal>
+              <div className="vfx-gallery__filters">
+                <button
+                  className={`vfx-filter text-label-sm ${filter === 'all' ? '' : ''}`}
+                  onClick={() => setFilter('all')}
+                >
+                  All Projects
+                </button>
+                <button
+                  className={`vfx-filter vfx-filter--active text-label-sm`}
+                  onClick={() => setFilter('cinematic')}
+                >
+                  Cinematic
+                </button>
+              </div>
             </div>
           </div>
 

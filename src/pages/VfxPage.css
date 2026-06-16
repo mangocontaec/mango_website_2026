@@ -56,9 +56,16 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
+  width: 100%;
+  padding-left: var(--margin-mobile);
+  padding-right: var(--margin-mobile);
 }
 @media (min-width: 768px) {
-  .vfx-grid { grid-template-columns: repeat(12, 1fr); }
+  .vfx-grid {
+    grid-template-columns: repeat(12, 1fr);
+    padding-left: var(--margin-desktop);
+    padding-right: var(--margin-desktop);
+  }
 }
 .vfx-grid__item--span-8 { grid-column: span 1; }
 .vfx-grid__item--span-4 { grid-column: span 1; }

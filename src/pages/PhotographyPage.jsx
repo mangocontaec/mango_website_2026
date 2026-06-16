@@ -48,7 +48,7 @@ export default function PhotographyPage() {
         </header>
 
         {/* Bento Grid */}
-        <section className="photo-grid container-main">
+        <section className="photo-grid">
           <div className="photo-grid__inner">
             {photoProjects.map((p, i) => (
               <ScrollReveal

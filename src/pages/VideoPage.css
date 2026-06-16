@@ -1,18 +1,141 @@
-.video-page { padding-top: 128px; padding-bottom: 64px; }
+.video-page {
+  padding-bottom: 96px;
+}
 
-.video-hero { margin-bottom: 96px; }
-.video-hero__badge {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255,180,170,0.3);
-  background: rgba(255,180,170,0.1);
+/* Cinematic Video Hero Header */
+.video-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 100vh;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  background: var(--background);
+  margin-bottom: 64px;
+  padding-bottom: 48px;
+}
+
+.video-hero__video-wrap {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 100%;
+  height: 140%;
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-hero__video-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.15);
+  width: 177.78vh;
+  height: 100vh;
+  min-width: 100%;
+  min-height: 56.25vw;
+  border: none;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.video-hero__video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 20, 20, 0.4) 0%,
+    rgba(18, 20, 20, 0.2) 50%,
+    rgba(18, 20, 20, 0.95) 100%
+  );
+  z-index: 1;
+}
+
+.video-hero__video-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(18, 20, 20, 0.5) 100%);
+  z-index: 1;
+}
+
+.video-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px; /* offset for nav */
+}
+
+.video-hero__portfolio-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline-muted);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  margin-bottom: 24px;
+}
+
+.video-portfolio-title {
   color: var(--primary);
   font-family: var(--font-mono);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.scroll-indicator-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+  border-left: 1px solid var(--outline-muted);
+  padding-left: 12px;
+}
+
+.arrow-down-icon {
+  animation: bounce-slow 2s infinite;
+  color: var(--primary);
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.video-hero__subtitle {
+  font-family: var(--font-body);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Bento Grid */
+.video-grid {
+  margin-top: 32px;
+  width: 100%;
+  padding-left: var(--margin-mobile);
+  padding-right: var(--margin-mobile);
+}
+@media (min-width: 768px) {
+  .video-grid {
+    padding-left: var(--margin-desktop);
+    padding-right: var(--margin-desktop);
+  }
 }
 
 .video-grid__inner {
@@ -24,9 +147,11 @@
   .video-grid__inner { grid-template-columns: repeat(12, 1fr); }
 }
 
+.video-grid__item--span-12 { grid-column: span 1; }
 .video-grid__item--span-8 { grid-column: span 1; }
 .video-grid__item--span-4 { grid-column: span 1; }
 @media (min-width: 768px) {
+  .video-grid__item--span-12 { grid-column: span 12; }
   .video-grid__item--span-8 { grid-column: span 8; }
   .video-grid__item--span-4 { grid-column: span 4; }
 }
@@ -38,25 +163,26 @@
   cursor: pointer;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .video-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s ease;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.video-card:hover img { transform: scale(1.08); }
+.video-card:hover img { transform: scale(1.05); }
 
 .video-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--surface) 0%, transparent 50%);
+  background: linear-gradient(to top, rgba(18, 20, 20, 0.9) 0%, rgba(18, 20, 20, 0.3) 60%, transparent 100%);
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .video-card:hover .video-card__overlay { opacity: 1; }

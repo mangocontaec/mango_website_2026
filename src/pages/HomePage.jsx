@@ -72,9 +72,21 @@ const projects = [
 ]
 
 const brandLogos = [
-  { src: '/logo-lov.png', alt: 'LOV' },
-  { src: '/logo-mango.png', alt: 'Mango Films' },
-  { src: '/logo-cartago.png', alt: 'Cartago Spirit' },
+  { src: '/logos/FALSOLOGO-ANIM.png', alt: 'Falso Anim' },
+  { src: '/logos/FINAL-LOGO-MINERVA-002.png', alt: 'Minerva' },
+  { src: '/logos/LOGO DE TEMPLO BLANCO.png', alt: 'Templo Blanco' },
+  { src: '/logos/LOGO-AUTOMEKANO-NEGRO.png', alt: 'Automekano' },
+  { src: '/logos/LOGO-CHIFLIDO.png', alt: 'Chiflido' },
+  { src: '/logos/LOGO-IN-SITE.png', alt: 'In-Site' },
+  { src: '/logos/LOGO-LOV.png', alt: 'Lov' },
+  { src: '/logos/LOGO-STATTOOS.png', alt: 'Stattoos' },
+  { src: '/logos/Logo Dreamers.png', alt: 'Dreamers' },
+  { src: '/logos/Logo John 2026.jpg.jpeg', alt: 'John 2026' },
+  { src: '/logos/Logo sal y coral blanco isotipo arriba tomate .png', alt: 'Sal y Coral' },
+  { src: '/logos/LogoBlanco.png', alt: 'Logo Blanco' },
+  { src: '/logos/logo nuevo delicias del mar-01.png', alt: 'Delicias del Mar' },
+  { src: '/logos/logo-TENA.png', alt: 'Tena' },
+  { src: '/logos/logos UNIANDES_Mesa de trabajo 1 copia.png', alt: 'Uniandes' },
 ]
 
 const stats = [
@@ -211,16 +223,22 @@ export default function HomePage() {
             </span>
           </ScrollReveal>
         </div>
-        <div className="clients__logos">
-          {brandLogos.map((logo, i) => (
-            <motion.img
-              key={i}
-              src={logo.src}
-              alt={logo.alt}
-              className="clients__logo"
-              whileHover={{ scale: 1.12, filter: 'grayscale(0) brightness(1.2)' }}
-            />
-          ))}
+        <div className="clients__carousel">
+          <div className="clients__track">
+            {[...brandLogos, ...brandLogos].map((logo, i) => {
+              const isJpg = logo.src.toLowerCase().endsWith('.jpg') || logo.src.toLowerCase().endsWith('.jpeg');
+              return (
+                <div key={i} className="clients__logo-wrap">
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className={`clients__logo ${isJpg ? 'clients__logo--jpg' : 'clients__logo--png'}`}
+                    loading="lazy"
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

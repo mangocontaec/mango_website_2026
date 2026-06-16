@@ -5,14 +5,159 @@ import ScrollReveal from '../components/ScrollReveal'
 import ProjectModal from '../components/ProjectModal'
 import './VideoPage.css'
 
+const YOUTUBE_BG_EMBED = 'https://www.youtube.com/embed/bLgjHzZNEuM?autoplay=1&mute=1&loop=1&playlist=bLgjHzZNEuM&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&disablekb=1&fs=0'
+
 const videos = [
-  { id: 1, title: 'The Abyss', category: 'Narrative Short', span: '8', aspect: '16/9', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB-GdftCzIPyXe-FOJVvm-B6w_KIQR2lonBLyz5Kg_lSn8pIvV4oxjTFAmq4299i1-TIVUtLrXjJk9HRf5M8dHNdAjtMgeDQaunPghCzYF-QXI8rTZyZzYFmvulJY-SYRdHiLAPIJMg0fhbvhK8P2wbH7Xgv6Wr0sHDbhARlYUC-IZNeU9j85h1wCa1FcYkEiAHTYHDcjC5p7btnLx-oUXqxRjhyyDRyGUH4RH2-2bmhDhx9Y32mXzrD4fjMOVrjFcyjUw9m6M5Xfw', description: 'A deep sea narrative exploring the silence of the unknown.' },
-  { id: 2, title: 'Neon Pulse', category: 'Commercial', span: '4', aspect: '1/1', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAzaPdtaOa8R4x5WNjZLwsTzBE_vplIc9MTl3gIFpjcDTVKO6YBSGl3t_23ZvpCD_78wyfgncvunW_tRle5a3-ibRELFqm5-GXoZCSoSVzBcSQVPWl-iP6xuz6bX4_WqbnIfHpEXAH_vKnTfyldwEDkgq5y9_5vcArVC8zrp7d2omdIZEe8g9xOJ6RwLmiBVsa9JpA0Fn21YyXleNXmFTvxzHsnAigDDOMJk2bNLa1vDQfW_EdiY_-XccQozVvDdUkV9aLZ67lBKgk', description: 'Commercial work for urban streetwear.' },
-  { id: 3, title: 'Silver Lining', category: 'Architectural', span: '4', aspect: '1/1', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCss2JUiPPHT5QDbDkWyuGf9z3r5sxUJ9WyylqH501UaN8xDxruN01JQcUZvh3ZLvVvJ-pvugBa_IS4jpDXMZxP9aj3V3205E0Fk4fQ5SL15uGUO3lcyD9Grugf8aX22AQ2EeJGI0L0r8FXYU_KdG6Qgdioxu0qpi2FtBvax-wXtvSNfsaBPBNPrBCKBXIyT7kU__c7BXLRE8C3a4-9Kwnvpj3IKcdit2Xr6JkyoSAFMYNKBArRrNQow8g4SPMtAE5Np5wCZxGb8ME', description: 'A minimalist study on light and architecture.' },
-  { id: 4, title: 'Ignition', category: 'Automotive', span: '8', aspect: '16/9', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6zLONm9G7OjEYr5vJBMHA0f8aBi2-9F49fiAm5iGoNQW1GtXJzu-fL-DugkYtq7vBmh_ied3_S-Xo-Y6y6bFoiB4vaMhuSq1AwLrQ5IYEquV27ko8FgxEekajnOccp8Eqp0SWlO44D8kfwEWeKrO1_U2kTIHdYrJ69U87wXSdJI9rrFGl7SpdVRzGu5ieuhC1Ke_KCN6DSN_kBP-chVvcZ3UZhN5igZVCwwyS88CmK5FEKBQFqFOxp9WG5RbaLMRvfsG8nkJ5LGo', description: 'Automotive showcase of speed and precision.' },
-  { id: 5, title: 'Fragments', category: 'Experimental', span: '4', aspect: '16/9', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCfb9Sit3AJfkdnt3n92WnFgU2c5GmPIXtMSALpgyFCQZLO-iOpyHpiarZnZcWkqcfADKDHg2_uUqpll3iwlwqFahbAWvgC2pStgOQKRaJBwcjIF6gt-NODVrPt0wa8BODBnI738J4Po61exf5VwT4kMmwbTVBP2lo58zWFafQEEUNnVUkYqWdbMjC1kQVK_eaQmj27av0QJUQmPab_uJEgu1FiSLENOIPM1dh7DZe3T7mtq405j0RV79aUAhO8BHGHCrN5lU15g0M', description: 'Experimental motion design using light particles.' },
-  { id: 6, title: 'The Last Stand', category: 'Documentary', span: '4', aspect: '16/9', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC3oqU-ioE7dgMwqdkyhDsndNO-PtBI_JjKjK4tGMD3fdJb4Qbdrib4_RlMXZM3-q6yBjKcNr3NIIIF8ieCwWJ9_fV0jPZ_qcN4aRjFwQ3iSXksYUu6peqe8qJMatyzyGwII09CfSLM44xOEkZTKW-w5uzTe9xQKoRR9wRpfjho5h8_D49rxmz4qyjqMlJzZS0LKOUB8NxP0Uix5DxHvxKu0PyVUxXyExu6ESlRFqaQXuvufH0pJsWWTNKI_tVnmXWGXIkPN-16jew', description: 'A gripping documentary about nature\'s resilience.' },
-  { id: 7, title: 'Beyond Horizon', category: 'Music Video', span: '4', aspect: '16/9', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvdpib2a7n1Qw1FhX3Jgv0eViylxO1blLy3W47ZwH9BSNbFtpExl1rzXCh3A54HMH24wNupsTRLpbkAsgbI-61tQSspMlm2ykVQpA7Bz5A1O27Jfw04sFlXkrbEzvJstfMscvkSuNY_XsT891lElQK6ATO_OnbsARwPBKOmRxGG0_JmEoDEBjRVz3izwzJptlbISgDw17SftbMKY4nBCyolTInfingINpb2qqgCA80F_eOyF2w9eWKyNeXzvZyL3E97WmPBw9G3f4', description: 'Space-themed music video visualizer.' },
+  {
+    id: 1,
+    youtubeId: '8ONGZmKuBC0',
+    title: 'TEMPLO FIT CORPORATIVO',
+    category: 'Corporativo / Fitness',
+    span: '8',
+    aspect: '16/9',
+    image: 'https://img.youtube.com/vi/8ONGZmKuBC0/maxresdefault.jpg',
+    description: 'Video promocional e institucional para Templo Fit, capturando la intensidad, disciplina y dinamismo del entrenamiento de alto rendimiento con secuencias de cámara lenta e iluminación dramática.'
+  },
+  {
+    id: 2,
+    youtubeId: 'md2fhOg6RbM',
+    title: 'Ink The Garden City 2026 - Rapingacho (Video Official)',
+    category: 'Documental / Evento',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/md2fhOg6RbM/maxresdefault.jpg',
+    description: 'Video oficial para el evento Ink The Garden City 2026, documentando el arte corporal, la cultura del tatuaje y la identidad urbana con un ritmo dinámico.'
+  },
+  {
+    id: 3,
+    youtubeId: 'y8sdBbysbO8',
+    title: 'AMY PENA   VIDEO 2026 4K',
+    category: 'Moda / Promocional',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/y8sdBbysbO8/maxresdefault.jpg',
+    description: 'Producción de moda de primer nivel en resolución nativa 4K para Amy Peña, destacando tendencias, texturas y dirección de arte con corrección de color cinemática.'
+  },
+  {
+    id: 4,
+    youtubeId: 't68_Q711GbM',
+    title: 'In site - Real State video 2025',
+    category: 'Inmobiliario',
+    span: '8',
+    aspect: '16/9',
+    image: 'https://img.youtube.com/vi/t68_Q711GbM/maxresdefault.jpg',
+    description: 'Video de exhibición de bienes raíces de lujo para In Site, mostrando arquitectura, acabados y lifestyle con paneos suaves y tomas de drone estilizadas.'
+  },
+  {
+    id: 5,
+    youtubeId: 'q4tJbGsx1vI',
+    title: 'Chiflido el Juego (Promotional Video)',
+    category: 'Comercial / Spot',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/q4tJbGsx1vI/maxresdefault.jpg',
+    description: 'Spot comercial promocional de presentación para Chiflido el Juego, combinando animación gráfica, tomas de producto y actuación en set con una narrativa lúdica.'
+  },
+  {
+    id: 6,
+    youtubeId: 'ycv5Oqk_6TQ',
+    title: 'Chiflido el Juego (Promotional video PT. 2)',
+    category: 'Comercial / Spot',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/ycv5Oqk_6TQ/maxresdefault.jpg',
+    description: 'Segunda parte del spot promocional para Chiflido el Juego, profundizando en la experiencia de juego, diseño de cartas y risas compartidas.'
+  },
+  {
+    id: 7,
+    youtubeId: 'vo59jHubZ5U',
+    title: 'KALIBRO FT DARAMOLA   DANCE TONIGHT',
+    category: 'Video Musical',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/vo59jHubZ5U/maxresdefault.jpg',
+    description: 'Videoclip musical oficial del tema "Dance Tonight" por Kalibro ft. Daramola. Luces de neón, coreografía rítmica y narrativa nocturna en un entorno urbano.'
+  },
+  {
+    id: 8,
+    youtubeId: 'jHUxqJG4uc4',
+    title: 'Comunidad Migrante Spot',
+    category: 'Comercial / Social',
+    span: '8',
+    aspect: '16/9',
+    image: 'https://img.youtube.com/vi/jHUxqJG4uc4/maxresdefault.jpg',
+    description: 'Spot oficial de la campaña Comunidad Migrante, retratando historias de superación personal, identidad cultural y la fuerza colectiva en un formato narrativo íntimo.'
+  },
+  {
+    id: 9,
+    youtubeId: 'KkrBFbuT3sA',
+    title: 'Comunidad Migrante Micro Documental',
+    category: 'Documental',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/KkrBFbuT3sA/maxresdefault.jpg',
+    description: 'Micro documental de la serie de Comunidad Migrante, explorando la realidad, emociones y el sentido de pertenencia de migrantes a través de entrevistas profundas.'
+  },
+  {
+    id: 10,
+    youtubeId: 'OvUwVsF0lCU',
+    title: 'Zoal Fashion Video',
+    category: 'Moda / Concepto',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/OvUwVsF0lCU/maxresdefault.jpg',
+    description: 'Video conceptual de moda para Zoal, enfocado en el diseño contemporáneo, el movimiento de telas y el contraste visual de colores.'
+  },
+  {
+    id: 11,
+    youtubeId: 'QklvzmeGRf0',
+    title: 'Congreso Internacional de Diseño 2023',
+    category: 'Cobertura de Evento',
+    span: '8',
+    aspect: '16/9',
+    image: 'https://img.youtube.com/vi/QklvzmeGRf0/maxresdefault.jpg',
+    description: 'Resumen oficial del Congreso Internacional de Diseño 2023. Capturando conferencias, talleres y la atmósfera creativa de diseñadores de todo el mundo.'
+  },
+  {
+    id: 12,
+    youtubeId: 'UDPDrGUMTz8',
+    title: 'Jhonatex Corporative Video',
+    category: 'Corporativo / Industrial',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/UDPDrGUMTz8/maxresdefault.jpg',
+    description: 'Video institucional para la textil Jhonatex, mostrando sus procesos productivos automatizados, maquinaria pesada y la dedicación de su capital humano.'
+  },
+  {
+    id: 13,
+    youtubeId: 'ACYy52RK81o',
+    title: 'Cooperativa Ambato Video Corporativo',
+    category: 'Corporativo',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/ACYy52RK81o/maxresdefault.jpg',
+    description: 'Institucional para la Cooperativa Ambato, enfatizando el desarrollo financiero de la región, los sueños cumplidos de sus socios y su trayectoria de confianza.'
+  },
+  {
+    id: 14,
+    youtubeId: 'RN2VwiEDAKo',
+    title: 'Ems Video promocional',
+    category: 'Promocional / Comercial',
+    span: '4',
+    aspect: '1/1',
+    image: 'https://img.youtube.com/vi/RN2VwiEDAKo/maxresdefault.jpg',
+    description: 'Promocional de alta energía para la marca EMS, combinando transiciones rápidas, efectos especiales y postproducción de audio dinámica.'
+  },
+  {
+    id: 15,
+    youtubeId: '5OLN4ilF1JI',
+    title: 'Comunidad Migrante Spot 3',
+    category: 'Comercial / Social',
+    span: '12',
+    aspect: '16/9',
+    image: 'https://img.youtube.com/vi/5OLN4ilF1JI/maxresdefault.jpg',
+    description: 'Tercer spot para la campaña Comunidad Migrante, que cierra la trilogía con testimonios inspiradores y un enfoque cinematográfico de alto nivel emocional.'
+  }
 ]
 
 export default function VideoPage() {
@@ -21,25 +166,38 @@ export default function VideoPage() {
   return (
     <PageTransition>
       <main className="video-page">
-        {/* Hero */}
-        <section className="video-hero container-main">
-          <ScrollReveal>
-            <div className="video-hero__badge glass">Cinematic Portfolio</div>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h1 className="text-headline-lg" style={{ maxWidth: 700, marginBottom: 32 }}>
-              Crafting visual stories that <span style={{ color: 'var(--primary-container)' }}>ignite the senses</span> and redefine standards.
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <p style={{ color: 'var(--secondary)', opacity: 0.8, maxWidth: 560 }}>
-              Explore our curated collection of narrative shorts, commercial masterpieces, and experimental visual journeys.
-            </p>
-          </ScrollReveal>
+        {/* Cinematic Video Hero Header */}
+        <section className="video-hero">
+          <div className="video-hero__video-wrap">
+            <iframe
+              src={YOUTUBE_BG_EMBED}
+              className="video-hero__video-iframe"
+              allow="autoplay; encrypted-media"
+              allowFullScreen={false}
+              title="Mango Films Video Page Background"
+              frameBorder="0"
+            />
+            <div className="video-hero__video-overlay" />
+            <div className="video-hero__video-gradient" />
+          </div>
+
+          <div className="video-hero__content container-main">
+            <ScrollReveal>
+              <div className="video-hero__portfolio-box">
+                <span className="video-portfolio-title">Video Portfolio</span>
+                <div className="scroll-indicator-sub">
+                  <svg className="arrow-down-icon" viewBox="0 0 24 24" width="14" height="14">
+                    <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                  </svg>
+                  <span>scroll</span>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </section>
 
         {/* Bento Grid */}
-        <section className="video-grid container-main">
+        <section className="video-grid">
           <div className="video-grid__inner">
             {videos.map((v, i) => (
               <ScrollReveal
@@ -54,10 +212,26 @@ export default function VideoPage() {
                   onClick={() => setModalProject(v)}
                   style={{ aspectRatio: v.aspect }}
                 >
-                  <img src={v.image} alt={v.title} />
+                  <img 
+                    src={v.image} 
+                    alt={v.title} 
+                    loading="lazy"
+                    onLoad={(e) => {
+                      // Si YouTube no tiene maxresdefault.jpg, devuelve una imagen gris de 120x90 px con status 200.
+                      // Verificamos si el ancho natural es 120px para forzar el fallback a hqdefault.jpg
+                      if (e.target.naturalWidth === 120 && !e.target.src.includes('hqdefault.jpg')) {
+                        e.target.src = `https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg`;
+                      }
+                    }}
+                    onError={(e) => {
+                      if (!e.target.src.includes('hqdefault.jpg')) {
+                        e.target.src = `https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg`;
+                      }
+                    }}
+                  />
                   <div className="video-card__overlay">
-                    <span className="text-label-sm" style={{ color: 'var(--primary)' }}>{v.category}</span>
-                    <h3 className="text-headline-mobile">{v.title}</h3>
+                    <span className="text-label-sm" style={{ color: 'var(--primary)', marginBottom: 8 }}>{v.category}</span>
+                    <h3 className="text-headline-mobile" style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{v.title}</h3>
                   </div>
                 </motion.div>
               </ScrollReveal>

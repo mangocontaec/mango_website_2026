@@ -1,16 +1,12 @@
-.motion-page { padding-top: 128px; padding-bottom: 64px; }
+/* MotionPage — extends shared tokens from index.css */
 
+/* Page & Hero use shared base, but keep aliases for JSX compat */
+.motion-page { padding-top: 128px; padding-bottom: 64px; }
 .motion-hero { margin-bottom: 96px; position: relative; }
+
 .motion-hero__glow {
-  position: absolute;
   top: -128px;
   right: -128px;
-  width: 384px;
-  height: 384px;
-  background: rgba(255,85,70,0.15);
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
 }
 .motion-hero__badge {
   display: inline-block;
@@ -22,7 +18,19 @@
   letter-spacing: 0.15em;
 }
 
-.motion-grid { margin-bottom: 128px; }
+/* Grid — only override margin-bottom; structure uses shared .portfolio-grid */
+.motion-grid {
+  margin-bottom: 128px;
+  width: 100%;
+  padding-left: var(--margin-mobile);
+  padding-right: var(--margin-mobile);
+}
+@media (min-width: 768px) {
+  .motion-grid {
+    padding-left: var(--margin-desktop);
+    padding-right: var(--margin-desktop);
+  }
+}
 .motion-grid__inner {
   display: grid;
   grid-template-columns: 1fr;
@@ -38,6 +46,7 @@
   .motion-grid__item--span-4 { grid-column: span 4; }
 }
 
+/* Card — extends .portfolio-card pattern */
 .motion-card {
   position: relative;
   overflow: hidden;
@@ -48,7 +57,7 @@
   transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
 }
 .motion-card:hover {
-  border-color: rgba(255,255,255,0.2);
+  border-color: var(--glass-border-hover);
   box-shadow: 0 0 40px rgba(255,85,70,0.15);
 }
 .motion-card img {

@@ -36,7 +36,18 @@
   object-fit: cover;
 }
 
-.photo-grid { margin-bottom: 192px; }
+.photo-grid {
+  margin-bottom: 192px;
+  width: 100%;
+  padding-left: var(--margin-mobile);
+  padding-right: var(--margin-mobile);
+}
+@media (min-width: 768px) {
+  .photo-grid {
+    padding-left: var(--margin-desktop);
+    padding-right: var(--margin-desktop);
+  }
+}
 .photo-grid__inner {
   display: grid;
   grid-template-columns: 1fr;

@@ -46,7 +46,7 @@ export default function MotionPage() {
         </header>
 
         {/* Bento Grid */}
-        <section className="motion-grid container-main">
+        <section className="motion-grid">
           <div className="motion-grid__inner">
             {motionProjects.map((p, i) => (
               <ScrollReveal
